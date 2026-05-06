@@ -1,0 +1,29 @@
+{
+    "actorSpecification": 1,
+    "fields": {},
+    "views": {
+        "overview": {
+            "title": "Overview",
+            "transformation": {
+                "fields": ["company", "eventType", "affectedCount"]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "company": {
+                        "label": "Company",
+                        "format": "text"
+                    },
+                    "eventType": {
+                        "label": "Event Type",
+                        "format": "text"
+                    },
+                    "affectedCount": {
+                        "label": "Affected",
+                        "format": "number"
+                    }
+                }
+            }
+        }
+    }
+}

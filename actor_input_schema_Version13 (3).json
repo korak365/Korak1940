@@ -1,0 +1,45 @@
+{
+    "title": "Input schema of the Layoff Tracker",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "startUrls": {
+            "title": "Start URLs",
+            "type": "array",
+            "description": "Seed URLs to start from (news search pages, Google News queries, government WARN feeds, RSS feeds).",
+            "editor": "requestListSources",
+            "prefill": [
+                {
+                    "url": "https://www.google.com/search?q=layoffs+site:news"
+                },
+                {
+                    "url": "https://www.dol.gov/agencies/eta/layoffs"
+                }
+            ]
+        },
+        "sourcesToTag": {
+            "title": "Sources to tag",
+            "type": "array",
+            "description": "Optional list of source tags (e.g., 'news', 'WARN', 'press') to help filtering.",
+            "default": ["news", "WARN", "press"]
+        },
+        "maxRequestsPerCrawl": {
+            "title": "Max Requests per Crawl",
+            "type": "integer",
+            "description": "Maximum number of requests that can be made by this crawler.",
+            "default": 300
+        },
+        "minLayoffThreshold": {
+            "title": "Minimum layoff count threshold",
+            "type": "integer",
+            "description": "Minimum number of employees affected to consider an event noteworthy (0 = all events).",
+            "default": 50
+        },
+        "includeRSS": {
+            "title": "Include RSS feeds",
+            "type": "boolean",
+            "description": "If true, enqueue and parse RSS/ATOM feeds when found.",
+            "default": true
+        }
+    }
+}
